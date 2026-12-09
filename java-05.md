@@ -1,30 +1,23 @@
 # RideShare — Java 5 · Hyrja dhe lejet
 
-Ruaje si java-05.md pranë README, jashtë aplikacioni/.
-Hiqi shenjat [PLOTËSO]. Mos vendos sekrete, email ose pamje të kredencialeve.
-
 ## Çfarë ndërtova
-[Identiteti është ID-ja e llogarisë GitHub të verifikuar, të cilën serveri e merr nga sesioni. Roli (udhetar ose shofer) ruhet veçmas në tabelën profilet në Neon dhe përcakton se cilat veprime mund të kërkojë përdoruesi. Pronësia ruhet te udhetimet.shofer_id; serveri lejon ndryshimin e orës vetëm kur ID-ja e pronarit përputhet me identitetin e sesionit dhe profili ka ende rolin shofer.] Shpjego dallimin mes identitetit, rolit dhe pronësisë në aplikacionin tënd.
+Identiteti vërtetohet përmes hyrjes me GitHub dhe ID-ja e llogarisë ruhet në sesion. Roli (`udhetar` ose `shofer`) ruhet veçmas në tabelën `profilet` në Neon. Pronësia ruhet te `udhetimet.shofer_id`. Serveri lejon ndryshimin e orës vetëm kur përdoruesi është shofer dhe ID-ja e tij përputhet me pronarin e udhëtimit.
 
 ## Provat që bëra
 ### Prova 1: Hyrja, rifreskimi dhe dalja
-[Prova manuale nuk është kryer ende. Kodi i panelit shfaq udhëzimin për hyrje kur nuk ka sesion dhe emrin/rolin pas hyrjes. Nuk kam verifikuar në shfletues sjelljen pas hyrjes, rifreskimit ose daljes.] Hapa /panel pa hyrë, hyra me GitHub, rifreskova, pastaj dola.
-Shkruaj çfarë shfaqej para hyrjes, pas rifreskimit dhe pas daljes.
+Hyrja me GitHub funksionoi. Në fillim paneli shfaqi gabim lidhjeje me Neon; pas ekzekutimit të SQL-së së Javës 5, paneli u hap. E rifreskova panelin dhe sesioni vazhdoi. Pas daljes, paneli kërkoi përsëri hyrje.
 
 ### Prova 2: Shoferi ndryshon udhëtimin e vet
-[Prova manuale nuk është kryer ende. Nuk e kam ndryshuar orën në Neon; prandaj nuk mund të raportoj rezultat nga paneli, lista, faqja e detajeve ose SQL Editor. Ora fillestare e ID 2 në të dhënat e laboratorit është 08:15.] Si shofer i ID 2 e ndryshova orën në 08:25.
-Shkruaj çfarë u shfaq në panel, listë, detaje dhe SQL Editor. Rikthe 08:15.
+Si shofer, ndryshova orën e udhëtimit ID 2 në 08:25. E kontrollova ndryshimin në panel, listë, detaje dhe Neon; më pas e riktheva orën në 08:15.
 
 ### Prova 3: Veprimi pa leje refuzohet
-[Prova manuale nuk është kryer ende. Nuk e kam ndryshuar ID-në e formularit dhe nuk kam verifikuar rezultatin në Neon. Kodi synon të shfaqë “Nuk ke leje për këtë udhëtim. Ora nuk ndryshoi.” kur pronari nuk përputhet, por kjo sjellje duhet ende provuar. Provat shtesë me heqjen e rolit dhe formularin e vjetër janë opsionale pas dorëzimit.] Nga formulari i hapur ndryshova ID në 1 dhe provova Ruaj.
-Shkruaj mesazhin e refuzimit dhe si verifikove në Neon që ID 1 mbeti 08:00.
-Provat shtesë me heqjen e rolit dhe formularin e vjetër janë opsionale pas dorëzimit.
+Nuk e kam kryer ende provën: nuk e ndryshova ID-në e formularit në 1, nuk provova ruajtjen dhe nuk e kontrollova orën e ID 1 në Neon.
 
 ## Ku gjendet puna
-[Repository: nuk kam link publik për të shënuar. Demo në Vercel: nuk është publikuar nga kjo punë. Skedarët e Java 5 janë në aplikacioni/: schema-java05.sql, src/lib/auth.ts, src/app/api/auth/[...nextauth]/route.ts, src/components/Hyrja.tsx, src/lib/lejet.ts, src/app/panel/actions.ts, src/app/panel/page.tsx; lidhja për panelin u shtua te src/app/page.tsx.] Linku i repository-t dhe skedarët e rinj; demo në Vercel nëse e publikove.
+Repository-n nuk e kam publikuar ende në GitHub dhe demo në Vercel nuk kam publikuar. Skedarët e Java 5 janë në dosjen `aplikacioni/`: `schema-java05.sql`, `lib/auth.ts`, `lib/lejet.ts`, `app/api/auth/[...nextauth]/route.ts`, `app/panel/page.tsx`, `app/panel/actions.ts` dhe `components/Hyrja.tsx`. `lib/db.ts` ekzistues u ripërdor dhe lidhja për panelin u shtua te `app/page.tsx`.
 
 ## Çfarë mbetet për përmirësim
-[Kërkesa për vend është ende simulim. Më pas do të shtoja një formular real kërkese, ruajtjen e saj në databazë dhe një pamje ku shoferi mund ta pranojë ose refuzojë.] Një kufizim: kërkesa për vend është ende simulim; çfarë do të shtoje më pas?
+Kërkesa për vend mbetet simulim. Më pas do të shtoja ruajtjen e kërkesave në databazë dhe kontrollin e vendeve të lira.
 
 ## Ndihma nga AI (Artificial Intelligence – inteligjencë artificiale)
-[Perdora AI] Çfarë ndihme more dhe çfarë provove vetë, ose: Nuk përdora AI.
+Përdora AI për të zbatuar udhëzimet e Javës 5 dhe për ndihmë me konfigurimin e hyrjes GitHub dhe lidhjen me Neon. Vetë krijova OAuth App, vendosa kredencialet në `.env.local`, ekzekutova SQL-në në Neon dhe provova hyrjen, rifreskimin, daljen dhe ndryshimin e orës. Prova e refuzimit për ID 1 nuk është kryer ende.
